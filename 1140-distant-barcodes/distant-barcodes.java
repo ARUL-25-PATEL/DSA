@@ -4,7 +4,7 @@ class Solution {
         int n = ba.length;
         for(int  i : ba) feq[i]++;
         PriorityQueue<Integer> pq = new PriorityQueue<>((a,b)-> -feq[a]+feq[b]);
-        for(int i = 0 ;i<10001;i++) pq.add(i);
+        for(int i = 0 ;i<10001;i++) if(feq[i]!=0) pq.add(i);
         for(int i = 0;i<n;i+=2) {
             if(feq[pq.peek()]==0) pq.poll();
             ba[i] = pq.peek();
