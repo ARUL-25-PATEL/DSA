@@ -1,22 +1,18 @@
 class Solution {
     public String resultingString(String s) {
-        Stack<Character> st = new Stack();
-        for (char x : s.toCharArray()) {
-            if (st.isEmpty())
-                st.push(x);
-            else if (x == 'z' && st.peek() == 'a' ||
-                    x == 'a' && st.peek() == 'z' ||
-                    (char) (x + 1) == st.peek() ||
-                    x == (char) (st.peek() + 1))
-                st.pop();
-            else
-                st.push(x);
-        }
         StringBuilder sb = new StringBuilder();
-        while (!st.isEmpty()) {
-            sb.append(st.pop());
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (sb.length() > 0) {
+                char last = sb.charAt(sb.length() - 1);
+                if ((ch == 'a' && last == 'z') || (ch == 'z' && last == 'a') || (ch + 1 == last) || (ch - 1 == last)) {
+                    sb.deleteCharAt(sb.length() - 1);
+                    continue;
+                }
+            }
+            sb.append(ch);
         }
         
-        return sb.reverse().toString();
+        return sb.toString();
     }
 }
