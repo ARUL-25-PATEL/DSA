@@ -6,7 +6,7 @@ class Solution {
             char x = arr[i];
             if(x=='.') continue;
             else if(x=='H'){
-                if(i-1>=0 && arr[i-1]=='x' || i+1<n && arr[i+1]=='x') continue;
+                if(i-1>=0 && arr[i-1]=='x') continue;
                 else  {
                     if(i+1<n && arr[i+1]=='.') {
                         arr[i+1] = 'x';
