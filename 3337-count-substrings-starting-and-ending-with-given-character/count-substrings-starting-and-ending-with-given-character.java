@@ -3,8 +3,8 @@ class Solution {
         long count = 0,ans=0;
         for(char x : s.toCharArray()) if(x==c) {
             count++;
-            ans +=(count);
+            ans +=count-1;
         } 
-        return ans;
+        return ans+count;
     }
 }
