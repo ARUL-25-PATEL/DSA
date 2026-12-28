@@ -1,33 +1,44 @@
 class Solution {
-    public int minLights(int[] lights) {
-        int n = lights.length;
-        int[] diff = new int[n + 1];
-        for (int i = 0; i < n; i++) {
-            if (lights[i] > 0) {
-                int L = Math.max(0, i - lights[i]);
-                int R = Math.min(n - 1, i + lights[i]);
-                diff[L]++;
-                diff[R + 1]--;
+    public int minLights(int[] l) {
+        int n = l.length;
+        int pre[] = new int[n];
+        int suf[] = new int[n];
+        int max = 0;
+        for(int i = 0;i<n;i++){
+            if(l[i]==0) {
+                pre[i] = max;
             }
-        }
-        boolean[] covered = new boolean[n];
-        int cur = 0;
-        for (int i = 0; i < n; i++) {
-            cur += diff[i];
-            covered[i] = cur > 0;
-        }
-        int ans = 0;
-        int i = 0;
-        while (i < n) {
-            if (covered[i]) {
-                i++;
-                continue;
+            else {
+                pre[i] = l[i];
+                 if(max<= l[i]) {
+                    max = l[i];
+                    max++;
+                }
             }
-            int place = Math.min(n - 1, i + 1);
-            ans++;
-            int right = Math.min(n - 1, place + 1);
-            i = right + 1;
+            if(max!=0) max--;
+        } 
+        max = 0;
+        for(int i = n-1;i>=0;i--){
+            if(l[i]==0) {
+                suf[i] = max;
+            }
+            else {
+                suf[i] = l[i];
+                if(max<= l[i]) {
+                    max = l[i];
+                    max++;
+                }
+               
+            }
+            if(max!=0) max--;
+        } 
+        int i = 0,count = 0;
+        while(i<n) {
+            if(pre[i]==0 && suf[i]==0) {
+                count ++;
+                i+=3;
+            }else i++;
         }
-        return ans;
+        return count;
     }
 }
